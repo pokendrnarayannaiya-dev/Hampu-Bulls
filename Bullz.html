@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bullz Search</title>
+    <style>
+        html {
+  scroll-behavior: smooth;
+}
+        body {
+            background: linear-gradient(135deg, #000000 0%, #43c6ac 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(67,198,172,0.2);
+            padding: 40px 30px 30px 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #43c6ac;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 12px;
+            border: 2px solid #43c6ac;
+            border-radius: 8px 0 0 8px;
+            font-size: 1.1em;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #f8ffae;
+        }
+        button {
+            padding: 12px 24px;
+            background: #43c6ac;
+            color: #fff;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #f8ffae;
+            color: #43c6ac;
+        }
+        #results, #aiResult {
+            margin-top: 20px;
+        }
+        .result {
+            background: #e0f7fa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(67,198,172,0.08);
+        }
+        .result a {
+            color: #00796b;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.15em;
+        }
+        .result a:hover {
+            text-decoration: underline;
+        }
+        .result p {
+            margin: 8px 0 0 0;
+            color: #333;
+        }
+        .ribbon-container {
+            position: relative;
+            width: 520px;
+            height: 520px;
+            margin: 40px auto;
+        }
+        .AIBox {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 500px;
+            width: 500px;
+            border-radius: 50%;
+            background-image: linear-gradient(rgb(0, 255, 179) 0%, rgb(0, 225, 255) 50%, rgb(0, 153, 255) 100%);
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,153,255,0.2);
+            z-index: 2;
+        }
+        .AIBox h1 {
+            color: #00796b;
+            font-size: 2em;
+            margin-top: 30px;
+        }
+        #aiResult {
+            font-size: 1.1em;
+            color: #333;
+            background: #e0f7fa;
+            border-radius: 8px;
+            padding: 16px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 2px 8px rgba(67,198,172,0.08);
+        }
+        .ribbon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 540px;
+            height: 540px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 12px solid #43c6ac;
+            box-sizing: border-box;
+            z-index: 1;
+            background: linear-gradient(90deg, #43c6ac 0%, #f8ffae 100%);
+            animation: rotateRibbon 1s linear infinite;
+            /* Add a shadow for effect */
+            box-shadow: 0 0 32px 8px rgba(67,198,172,0.15);
+        }
+        @keyframes rotateRibbon {
+            from { transform: translate(-50%, -50%) rotate(0deg);}
+            to { transform: translate(-50%, -50%) rotate(360deg);}
+        }
+        
+    </style>
+</head>
+<body style="background-color: #000000;">
+    <script>
+        let user;
+   
+ user=prompt("enter your username");
+        const username = user+"@BullzUser.com"
+        alert("Welcome "+username+" to Bullz Search");
+
+    </script>
+    <div class="container">
+        <h1>Bullz Search</h1>
+        <form id="searchForm">
+            <input type="text" id="searchInput" placeholder="Type your search here..." required>
+            <button type="submit">Search</button>
+        </form>
+        <div id="results"></div>
+    </div>
+    <p><br><br><br><br><br><br><br></p><br>
+    <h1><center>Get Deluxe Bullz help</center></h1>
+    <div class="ribbon-container">
+        <div class="ribbon"></div>
+        <div class="AIBox">
+            <h1>Bullzion AI Search</h1>
+            <form id="aiForm">
+                <input type="text" id="aiInput" placeholder="Ask anything to Bullzion" style="width: 70%; padding: 12px; border: 2px solid #43c6ac; border-radius: 8px 0 0 8px; font-size: 1.1em; outline: none; transition: border-color 0.3s;">
+                <button type="submit" style="padding: 12px 24px; background: #43c6ac; color: #fff; border: none; border-radius: 0 8px 8px 0; font-size: 1.1em; cursor: pointer; transition: background 0.3s;">Search</button>
+            </form>
+            <div id="aiResult"></div>
+        </div>
+    </div>
+
+    <script>
+        // DuckDuckGo search for Bullz Search
+        document.getElementById('searchForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = 'Searching...';
+
+            // DuckDuckGo Instant Answer API endpoint
+            const endpoint = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_redirect=1&no_html=1`;
+
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                let results = [];
+
+                // Main answer
+                if (data.AbstractText) {
+                    results.push({
+                        name: data.Heading || query,
+                        url: data.AbstractURL || '',
+                        snippet: data.AbstractText
+                    });
+                }
+
+                // Related topics
+                if (data.RelatedTopics && data.RelatedTopics.length > 0) {
+                    data.RelatedTopics.forEach(topic => {
+                        if (topic.Text && topic.FirstURL) {
+                            results.push({
+                                name: topic.Text,
+                                url: topic.FirstURL,
+                                snippet: ''
+                            });
+                        }
+                    });
+                }
+
+                if (results.length > 0) {
+                    resultsDiv.innerHTML = '';
+                    results.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'result';
+                        div.innerHTML = `<a href="${item.url}" target="_blank">${item.name}</a>
+                                         <p>${item.snippet}</p>`;
+                        resultsDiv.appendChild(div);
+                    });
+                } else {
+                    resultsDiv.innerHTML = 'No results found.';
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = 'An error occurred while fetching results.';
+                console.error('Error fetching search results:', error);
+            }
+        });
+
+        // DuckDuckGo search for Bullzion AI Search
+        document.getElementById('aiForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const query = document.getElementById('aiInput').value;
+            const aiResultDiv = document.getElementById('aiResult');
+            aiResultDiv.innerHTML = 'Searching...';
+
+            // DuckDuckGo Instant Answer API endpoint
+            const endpoint = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_redirect=1&no_html=1`;
+
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                let results = [];
+
+                // Main answer
+                if (data.AbstractText) {
+                    results.push({
+                        name: data.Heading || query,
+                        url: data.AbstractURL || '',
+                        snippet: data.AbstractText
+                    });
+                }
+
+                // Related topics
+                if (data.RelatedTopics && data.RelatedTopics.length > 0) {
+                    data.RelatedTopics.forEach(topic => {
+                        if (topic.Text && topic.FirstURL) {
+                            results.push({
+                                name: topic.Text,
+                                url: topic.FirstURL,
+                                snippet: ''
+                            });
+                        }
+                    });
+                }
+
+                if (results.length > 0) {
+                    aiResultDiv.innerHTML = '';
+                    results.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'result';
+                        div.innerHTML = `<a href="${item.url}" target="_blank">${item.name}</a>
+                                         <p>${item.snippet}</p>`;
+                        aiResultDiv.appendChild(div);
+                    });
+                } else {
+                    aiResultDiv.innerHTML = 'No results found.';
+                }
+            } catch (error) {
+                aiResultDiv.innerHTML = 'An error occurred while fetching results.';
+                console.error('Error fetching search results:', error);
+            }
+        });
+    </script>
+    <style>
+        body{
+            background-color: #000000;
+        }
+    </style>
+</body>
+</html>
